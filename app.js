@@ -19,18 +19,40 @@ lightbox.addEventListener('close',()=>opener?.focus());
 const carousel = document.querySelector('.photo-carousel');
 if (carousel) {
   const slides = [...carousel.querySelectorAll('.carousel-slide')];
+  const count = carousel.querySelector('.carousel-count');
+  const toggle = carousel.querySelector('.carousel-toggle');
   let index = 0;
+  let timer;
   const show = next => {
     slides[index].hidden = true;
     index = (next + slides.length) % slides.length;
     slides[index].hidden = false;
-    carousel.querySelector('.carousel-count').textContent = `${index + 1} / ${slides.length}`;
+    count.textContent = `${index + 1} / ${slides.length}`;
   };
-  carousel.querySelector('.carousel-prev').addEventListener('click', () => show(index - 1));
-  carousel.querySelector('.carousel-next').addEventListener('click', () => show(index + 1));
+  const start = () => {
+    timer = setInterval(() => show(index + 1), 5000);
+    toggle.textContent = 'Pause slideshow';
+    count.setAttribute('aria-live', 'off');
+  };
+  const stop = () => {
+    clearInterval(timer);
+    timer = undefined;
+    toggle.textContent = 'Play slideshow';
+    count.setAttribute('aria-live', 'polite');
+  };
+  const navigate = next => {
+    show(next);
+    if (timer !== undefined) {
+      clearInterval(timer);
+      start();
+    }
+  };
+  toggle.addEventListener('click', () => timer === undefined ? start() : stop());
+  carousel.querySelector('.carousel-prev').addEventListener('click', () => navigate(index - 1));
+  carousel.querySelector('.carousel-next').addEventListener('click', () => navigate(index + 1));
   carousel.addEventListener('keydown', event => {
     if (event.key === 'ArrowLeft' || event.key === 'ArrowRight') {
-      event.preventDefault(); show(index + (event.key === 'ArrowRight' ? 1 : -1));
+      event.preventDefault(); navigate(index + (event.key === 'ArrowRight' ? 1 : -1));
     }
   });
   let startX = 0, startY = 0;
@@ -39,6 +61,7 @@ if (carousel) {
   stage.addEventListener('touchend', event => {
     const dx = event.changedTouches[0].clientX - startX;
     const dy = event.changedTouches[0].clientY - startY;
-    if (Math.abs(dx) > 50 && Math.abs(dx) > Math.abs(dy)) show(index + (dx < 0 ? 1 : -1));
+    if (Math.abs(dx) > 50 && Math.abs(dx) > Math.abs(dy)) navigate(index + (dx < 0 ? 1 : -1));
   }, {passive:true});
+  start();
 }
