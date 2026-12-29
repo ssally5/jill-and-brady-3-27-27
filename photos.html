@@ -2,13 +2,15 @@
 <html lang="en">
   <head>
     <meta charset="utf-8">
-    <meta name="viewport" content="width=device-width,initial-scale=1">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
     <meta name="theme-color" content="#bdd1e9">
+
     <title>The Gallery | The Beginning of Forever</title>
     <meta
       name="description"
       content="Join us in celebrating our wedding on March 27, 2027. Our story, wedding details, registry and favorite memories."
     >
+
     <link rel="stylesheet" href="style.css">
     <script src="app.js" defer></script>
   </head>
@@ -16,12 +18,13 @@
   <body>
     <header>
       <a class="brand" href="index.html">
-        The beginning of <i>forever</i><span>03 · 27 · 27</span>
+        The beginning of <i>forever</i>
+        <span>03 · 27 · 27</span>
       </a>
 
       <nav aria-label="Main navigation">
         <a href="index.html">The Wedding</a>
-        <!--<a href="our-story.html">Our Story</a>-->
+        <a href="our-story.html">Our Story</a>
         <a href="gifts.html">Registry &amp; Gifts</a>
         <a href="photos.html" aria-current="page">The Gallery</a>
       </nav>
@@ -44,16 +47,6 @@
       >
         <div class="carousel-stage">
           <figure class="carousel-slide">
-            <img
-              src="assets/under-the-autumn-sky.jpg"
-              alt="The couple looking down at the camera under autumn branches"
-              width="2048"
-              height="1536"
-              loading="eager"
-            >
-          </figure>
-
-          <figure class="carousel-slide" hidden>
             <img
               src="assets/img_4846.jpg"
               alt="The couple smiling under autumn branches and a bright blue sky"
@@ -255,10 +248,9 @@
         </div>
 
         <div class="carousel-controls">
+          <button class="carousel-toggle" type="button">Pause slideshow</button>
           <button class="carousel-prev" aria-label="Previous photo">←</button>
-          <span class="carousel-count" aria-live="polite" aria-atomic="true">
-            1 / 21
-          </span>
+          <span class="carousel-count" aria-live="off" aria-atomic="true">1 / 20</span>
           <button class="carousel-next" aria-label="Next photo">→</button>
         </div>
       </section>
